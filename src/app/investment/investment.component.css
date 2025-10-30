@@ -1,0 +1,78 @@
+.form-container {
+  max-width: 500px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2,
+h3 {
+  text-align: center;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group.invalid input {
+  border-color: #e53935;
+  background: #ffeaea;
+}
+
+.error small {
+  color: #e53935;
+  font-size: 12px;
+}
+
+.btn {
+  margin: 5px;
+  padding: 8px 16px;
+  border: none;
+  background-color: #42a5f5;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn.reset {
+  background-color: #9e9e9e;
+}
+
+.btn.submit {
+  background-color: #4caf50;
+}
+
+.form-actions {
+  text-align: center;
+}
+
+.review ul {
+  list-style: none;
+  padding: 0;
+}
+
+.review li {
+  margin-bottom: 8px;
+}
+
+.review-buttons {
+  text-align: center;
+}

@@ -1,0 +1,129 @@
+<div>
+  <a [routerLink]="['/dashboard']">Back to Dashboard</a>
+</div>
+<div class="form-container">
+  <h2>Investment Entry Form</h2>
+
+  <!-- Form Section -->
+  <form
+    [formGroup]="investmentForm"
+    (ngSubmit)="onSubmit()"
+    *ngIf="!submitted"
+    novalidate
+  >
+    <div
+      class="form-group"
+      [class.invalid]="
+        f.assetType.invalid && (f.assetType.touched || f.assetType.dirty)
+      "
+    >
+      <label>Asset Type</label>
+      <input type="text" formControlName="assetType" />
+      <div
+        class="error"
+        *ngIf="f.assetType.errors && (f.assetType.touched || f.assetType.dirty)"
+      >
+        <small *ngIf="f.assetType.errors['required']"
+          >Asset type is required.</small
+        >
+        <small *ngIf="f.assetType.errors['minlength']"
+          >Minimum 3 characters required.</small
+        >
+        <small *ngIf="f.assetType.errors['pattern']"
+          >Only alphabets allowed.</small
+        >
+      </div>
+    </div>
+
+    <div
+      class="form-group"
+      [class.invalid]="
+        f.quantity.invalid && (f.quantity.touched || f.quantity.dirty)
+      "
+    >
+      <label>Quantity</label>
+      <input type="number" formControlName="quantity" />
+      <div
+        class="error"
+        *ngIf="f.quantity.errors && (f.quantity.touched || f.quantity.dirty)"
+      >
+        <small *ngIf="f.quantity.errors['required']"
+          >Quantity is required.</small
+        >
+        <small *ngIf="f.quantity.errors['min']"
+          >Quantity must be at least 1.</small
+        >
+      </div>
+    </div>
+
+    <div
+      class="form-group"
+      [class.invalid]="
+        f.purchasePrice.invalid &&
+        (f.purchasePrice.touched || f.purchasePrice.dirty)
+      "
+    >
+      <label>Purchase Price</label>
+      <input type="number" formControlName="purchasePrice" />
+      <div
+        class="error"
+        *ngIf="
+          f.purchasePrice.errors &&
+          (f.purchasePrice.touched || f.purchasePrice.dirty)
+        "
+      >
+        <small *ngIf="f.purchasePrice.errors['required']"
+          >Purchase price is required.</small
+        >
+        <small *ngIf="f.purchasePrice.errors['min']"
+          >Price must be positive.</small
+        >
+      </div>
+    </div>
+
+    <div
+      class="form-group"
+      [class.invalid]="
+        f.purchaseDate.invalid &&
+        (f.purchaseDate.touched || f.purchaseDate.dirty)
+      "
+    >
+      <label>Purchase Date</label>
+      <input type="date" formControlName="purchaseDate" />
+      <div
+        class="error"
+        *ngIf="
+          f.purchaseDate.errors &&
+          (f.purchaseDate.touched || f.purchaseDate.dirty)
+        "
+      >
+        <small *ngIf="f.purchaseDate.errors['required']"
+          >Purchase date is required.</small
+        >
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Review</button>
+    <button type="button" class="btn reset" (click)="resetForm()">Reset</button>
+  </form>
+
+  <!-- Review Section -->
+  <div class="review" *ngIf="submitted">
+    <h3>Review Your Investment Details</h3>
+    <ul>
+      <li><strong>Asset Type:</strong> {{ f.assetType.value }}</li>
+      <li><strong>Quantity:</strong> {{ f.quantity.value }}</li>
+      <li>
+        <strong>Purchase Price:</strong> ₹{{
+          f.purchasePrice.value | number : '1.2-2'
+        }}
+      </li>
+      <li><strong>Purchase Date:</strong> {{ f.purchaseDate.value | date }}</li>
+    </ul>
+
+    <div class="review-buttons">
+      <button class="btn" (click)="edit()">Edit</button>
+      <button class="btn submit">Submit</button>
+    </div>
+  </div>
+</div>

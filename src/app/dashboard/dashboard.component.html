@@ -1,0 +1,30 @@
+<div>
+  <a [routerLink]="['/investment']">Investment</a>
+</div>
+
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Financial Portfolio Dashboard</h1>
+    <p class="subtitle">
+      Track your investments and performance metrics in real time
+    </p>
+  </div>
+
+  <div class="dashboard-grid">
+    <div
+      class="card"
+      *ngFor="let item of portfolios"
+      [style.borderTopColor]="item.color"
+    >
+      <h2>{{ item.title }}</h2>
+      <p class="value">
+        {{
+          item.title === 'Overall Return'
+            ? item.value + '%'
+            : '₹' + (item.value | number : '1.0-2')
+        }}
+      </p>
+      <p class="desc">{{ item.description }}</p>
+    </div>
+  </div>
+</div>
